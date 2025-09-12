@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurGenie - AI-Powered Ayurvedic Health Revolution</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">AyurGenie</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#demos" class="nav-link">Live Demos</a>
+                <a href="#dashboards" class="nav-link">Dashboards</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn btn--outline" onclick="showDoctorLogin()">Doctor Portal</button>
+                <button class="btn btn--primary" onclick="showPatientLogin()">Patient Portal</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-primary">AyurGenie</span>
+                </h1>
+                <p class="hero-tagline">AI-Powered Ayurvedic Health Revolution</p>
+                <p class="hero-description">Transforming ancient wisdom into intelligent healthcare solutions through cutting-edge AI technology</p>
+                <div class="hero-buttons">
+                    <button class="btn btn--primary btn--lg pulse-animation" onclick="scrollToSection('demos')">
+                        <span>🚀</span> Experience Live Demo
+                    </button>
+                    <button class="btn btn--secondary btn--lg" onclick="scrollToSection('features')">
+                        <span>✨</span> Explore Features
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="10000">0</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="95">0</div>
+                        <div class="stat-label">% Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="24">0</div>
+                        <div class="stat-label">Hour Support</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dosha-twin-container">
+                    <div class="health-avatar floating">
+                        <div class="avatar-body">🧘‍♂️</div>
+                        <div class="dosha-rings">
+                            <div class="dosha-ring vata"></div>
+                            <div class="dosha-ring pitta active"></div>
+                            <div class="dosha-ring kapha"></div>
+                        </div>
+                    </div>
+                    <div class="dosha-status">
+                        <div class="status-text">Raj Kumar - Vata-Pitta Dominant</div>
+                        <div class="balance-score">Health Score: <span class="score-value">84/100</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="section-title">Revolutionary AI Features</h2>
+            <p class="section-subtitle">Experience the future of personalized Ayurvedic healthcare</p>
+            
+            <div class="features-grid">
+                <div class="feature-card interactive-hover" data-feature="dosha-twin" onclick="showLiveDemo('dosha-twin')">
+                    <div class="feature-header">
+                        <div class="feature-icon">🧘‍♂️</div>
+                        <div class="feature-badge">AI-Powered</div>
+                    </div>
+                    <h3 class="feature-title">AI Dosha Visual Twin</h3>
+                    <p class="feature-description">Real-time 3D health avatar that visualizes your dosha balance and health journey with AI precision</p>
+                    <div class="feature-preview">
+                        <div class="mini-avatar">
+                            <div class="mini-rings"></div>
+                        </div>
+                    </div>
+                    <button class="feature-cta">Try Live Demo →</button>
+                </div>
+
+                <div class="feature-card interactive-hover" data-feature="food-scanner" onclick="showLiveDemo('food-scanner')">
+                    <div class="feature-header">
+                        <div class="feature-icon">📸</div>
+                        <div class="feature-badge">Camera AI</div>
+                    </div>
+                    <h3 class="feature-title">Food-Dosha Scanner</h3>
+                    <p class="feature-description">Instant camera-based meal analysis with real-time Ayurvedic compatibility scoring</p>
+                    <div class="feature-preview">
+                        <div class="scan-preview">
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                    <button class="feature-cta">Scan Now →</button>
+                </div>
+
+                <div class="feature-card interactive-hover" data-feature="recipe-builder" onclick="showLiveDemo('recipe-builder')">
+                    <div class="feature-header">
+                        <div class="feature-icon">🍽️</div>
+                        <div class="feature-badge">Smart AI</div>
+                    </div>
+                    <h3 class="feature-title">Dynamic Recipe Builder</h3>
+                    <p class="feature-description">AI generates personalized recipes from available ingredients based on your dosha needs</p>
+                    <div class="feature-preview">
+                        <div class="recipe-ingredients">
+                            <span class="ingredient">🌾</span>
+                            <span class="ingredient">🥄</span>
+                            <span class="ingredient">🥬</span>
+                        </div>
+                    </div>
+                    <button class="feature-cta">Build Recipe →</button>
+                </div>
+
+                <div class="feature-card interactive-hover" data-feature="similar-foods" onclick="showLiveDemo('similar-foods')">
+                    <div class="feature-header">
+                        <div class="feature-icon">🔄</div>
+                        <div class="feature-badge">ML-Based</div>
+                    </div>
+                    <h3 class="feature-title">Similar Foods Suggester</h3>
+                    <p class="feature-description">Smart alternatives for disliked foods while maintaining perfect nutritional balance</p>
+                    <div class="feature-preview">
+                        <div class="food-swap">
+                            <span class="food-from">🥒</span>
+                            <span class="swap-arrow">→</span>
+                            <span class="food-to">🥗</span>
+                        </div>
+                    </div>
+                    <button class="feature-cta">Get Suggestions →</button>
+                </div>
+
+                <div class="feature-card interactive-hover" data-feature="thali-score" onclick="showLiveDemo('thali-score')">
+                    <div class="feature-header">
+                        <div class="feature-icon">🏆</div>
+                        <div class="feature-badge">Gamified</div>
+                    </div>
+                    <h3 class="feature-title">Thali Score Tracker</h3>
+                    <p class="feature-description">Gamified meal scoring system with achievements, streaks, and real-time dosha balance feedback</p>
+                    <div class="feature-preview">
+                        <div class="score-ring">
+                            <div class="score-number">84</div>
+                        </div>
+                    </div>
+                    <button class="feature-cta">View Score →</button>
+                </div>
+
+                <div class="feature-card interactive-hover" data-feature="fitness-together" onclick="showLiveDemo('fitness-together')">
+                    <div class="feature-header">
+                        <div class="feature-icon">🤝</div>
+                        <div class="feature-badge">Social</div>
+                    </div>
+                    <h3 class="feature-title">Fitness Together</h3>
+                    <p class="feature-description">Social fitness platform with community challenges, meal sharing, and buddy system</p>
+                    <div class="feature-preview">
+                        <div class="social-icons">
+                            <span class="user-icon">👤</span>
+                            <span class="user-icon">👤</span>
+                            <span class="user-icon">👤</span>
+                        </div>
+                    </div>
+                    <button class="feature-cta">Join Community →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demos Section -->
+    <section id="demos" class="demos-section">
+        <div class="container">
+            <h2 class="section-title">Interactive Live Demonstrations</h2>
+            <p class="section-subtitle">Experience AyurGenie's AI capabilities in real-time</p>
+            
+            <!-- Demo Navigation -->
+            <div class="demo-nav">
+                <button class="demo-nav-btn active" data-demo="dosha-twin" onclick="switchDemo('dosha-twin')">
+                    🧘‍♂️ Dosha Twin
+                </button>
+                <button class="demo-nav-btn" data-demo="food-scanner" onclick="switchDemo('food-scanner')">
+                    📸 Food Scanner
+                </button>
+                <button class="demo-nav-btn" data-demo="recipe-builder" onclick="switchDemo('recipe-builder')">
+                    🍽️ Recipe Builder
+                </button>
+                <button class="demo-nav-btn" data-demo="thali-score" onclick="switchDemo('thali-score')">
+                    🏆 Thali Score
+                </button>
+            </div>
+
+            <!-- Demo Container -->
+            <div class="demo-container">
+                <!-- Dosha Twin Demo -->
+                <div class="demo-panel active" id="dosha-twin-panel">
+                    <div class="demo-interface">
+                        <div class="demo-left">
+                            <h3>AI Dosha Visual Twin</h3>
+                            <div class="patient-selector">
+                                <label>Select Patient:</label>
+                                <select onchange="updatePatient(this.value)">
+                                    <option value="raj">Raj Kumar, 32</option>
+                                    <option value="priya">Priya Sharma, 28</option>
+                                    <option value="amit">Amit Singh, 45</option>
+                                </select>
+                            </div>
+                            <div class="dosha-analysis">
+                                <div class="dosha-bar">
+                                    <span class="dosha-label">Vata</span>
+                                    <div class="progress-container">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill vata-fill" style="width: 65%"></div>
+                                        </div>
+                                        <span class="percentage">65%</span>
+                                    </div>
+                                </div>
+                                <div class="dosha-bar">
+                                    <span class="dosha-label">Pitta</span>
+                                    <div class="progress-container">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill pitta-fill" style="width: 45%"></div>
+                                        </div>
+                                        <span class="percentage">45%</span>
+                                    </div>
+                                </div>
+                                <div class="dosha-bar">
+                                    <span class="dosha-label">Kapha</span>
+                                    <div class="progress-container">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill kapha-fill" style="width: 30%"></div>
+                                        </div>
+                                        <span class="percentage">30%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="health-insights">
+                                <div class="insight-item">
+                                    <div class="insight-icon">🔥</div>
+                                    <div class="insight-text">
+                                        <strong>Digestive Fire:</strong> Strong Agni
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon">⚡</div>
+                                    <div class="insight-text">
+                                        <strong>Energy Level:</strong> High
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon">⚖️</div>
+                                    <div class="insight-text">
+                                        <strong>Balance Status:</strong> Vata-Pitta Dominant
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-right">
+                            <div class="avatar-3d">
+                                <div class="avatar-main floating">
+                                    <div class="avatar-body">👤</div>
+                                    <div class="health-aura"></div>
+                                </div>
+                                <div class="floating-indicators">
+                                    <div class="indicator-dot vata-dot"></div>
+                                    <div class="indicator-dot pitta-dot active"></div>
+                                    <div class="indicator-dot kapha-dot"></div>
+                                </div>
+                            </div>
+                            <div class="transformation-buttons">
+                                <button class="transform-btn" onclick="transformAvatar('before')">Before Treatment</button>
+                                <button class="transform-btn active" onclick="transformAvatar('current')">Current State</button>
+                                <button class="transform-btn" onclick="transformAvatar('goal')">Goal State</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Scanner Demo -->
+                <div class="demo-panel" id="food-scanner-panel">
+                    <div class="demo-interface">
+                        <div class="demo-left">
+                            <h3>Food-Dosha Compatibility Scanner</h3>
+                            <div class="camera-interface">
+                                <div class="camera-view">
+                                    <div class="camera-overlay">
+                                        <div class="scan-area">
+                                            <div class="food-placeholder">📱 Drag & Drop Food Image</div>
+                                            <div class="scan-animation"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="camera-controls">
+                                    <button class="btn btn--primary" onclick="simulateFoodScan()">
+                                        🔍 Analyze Meal
+                                    </button>
+                                    <button class="btn btn--secondary" onclick="loadSampleMeal()">
+                                        📋 Load Sample
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-right">
+                            <div class="analysis-results">
+                                <h4>Analysis Results</h4>
+                                <div class="meal-detection">
+                                    <div class="detected-items">
+                                        <strong>Detected Items:</strong> Chapati + Dal + Pickle
+                                    </div>
+                                    <div class="compatibility-score">
+                                        <div class="score-circle">
+                                            <div class="score-value">75</div>
+                                            <div class="score-max">/100</div>
+                                        </div>
+                                        <div class="score-status balanced">Balanced</div>
+                                    </div>
+                                </div>
+                                <div class="dosha-impact">
+                                    <div class="impact-item">
+                                        <span class="dosha-name">Vata</span>
+                                        <div class="impact-bar balanced"></div>
+                                        <span class="impact-label">Balancing</span>
+                                    </div>
+                                    <div class="impact-item">
+                                        <span class="dosha-name">Pitta</span>
+                                        <div class="impact-bar aggravating"></div>
+                                        <span class="impact-label">Aggravating</span>
+                                    </div>
+                                    <div class="impact-item">
+                                        <span class="dosha-name">Kapha</span>
+                                        <div class="impact-bar neutral"></div>
+                                        <span class="impact-label">Neutral</span>
+                                    </div>
+                                </div>
+                                <div class="ai-suggestions">
+                                    <h5>AI Recommendations:</h5>
+                                    <ul>
+                                        <li>🔄 Replace spicy pickle with cooling cucumber raita</li>
+                                        <li>🌿 Add fresh cilantro to balance Pitta</li>
+                                        <li>💧 Drink cool water after meal</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe Builder Demo -->
+                <div class="demo-panel" id="recipe-builder-panel">
+                    <div class="demo-interface">
+                        <div class="demo-left">
+                            <h3>AI-Powered Dynamic Recipe Builder</h3>
+                            <div class="ingredient-selection">
+                                <h4>Available Ingredients</h4>
+                                <div class="ingredient-grid">
+                                    <div class="ingredient-item" data-ingredient="rice" onclick="toggleIngredient(this)">
+                                        <div class="ingredient-icon">🌾</div>
+                                        <div class="ingredient-name">Rice</div>
+                                    </div>
+                                    <div class="ingredient-item active" data-ingredient="dal" onclick="toggleIngredient(this)">
+                                        <div class="ingredient-icon">🫘</div>
+                                        <div class="ingredient-name">Dal</div>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="turmeric" onclick="toggleIngredient(this)">
+                                        <div class="ingredient-icon">🟡</div>
+                                        <div class="ingredient-name">Turmeric</div>
+                                    </div>
+                                    <div class="ingredient-item active" data-ingredient="ghee" onclick="toggleIngredient(this)">
+                                        <div class="ingredient-icon">🧈</div>
+                                        <div class="ingredient-name">Ghee</div>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="vegetables" onclick="toggleIngredient(this)">
+                                        <div class="ingredient-icon">🥬</div>
+                                        <div class="ingredient-name">Vegetables</div>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="spices" onclick="toggleIngredient(this)">
+                                        <div class="ingredient-icon">🌶️</div>
+                                        <div class="ingredient-name">Spices</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn--primary" onclick="generateRecipe()">
+                                    ✨ Generate Recipe
+                                </button>
+                            </div>
+                        </div>
+                        <div class="demo-right">
+                            <div class="recipe-output">
+                                <h4>Generated Recipe</h4>
+                                <div class="recipe-card">
+                                    <div class="recipe-header">
+                                        <h5>Healing Turmeric Dal</h5>
+                                        <div class="recipe-rating">⭐⭐⭐⭐⭐</div>
+                                    </div>
+                                    <div class="recipe-meta">
+                                        <span class="prep-time">⏱️ 30 mins</span>
+                                        <span class="dosha-match">✅ Pitta Balancing</span>
+                                    </div>
+                                    <div class="recipe-instructions">
+                                        <h6>Instructions:</h6>
+                                        <ol>
+                                            <li>Cook dal with turmeric and water</li>
+                                            <li>Add ghee for better absorption</li>
+                                            <li>Season with cooling spices</li>
+                                            <li>Garnish with fresh herbs</li>
+                                        </ol>
+                                    </div>
+                                    <div class="dosha-compatibility">
+                                        <h6>Dosha Impact:</h6>
+                                        <div class="compatibility-bars">
+                                            <div class="compat-bar">
+                                                <span>Vata</span>
+                                                <div class="compat-level balanced">Balancing</div>
+                                            </div>
+                                            <div class="compat-bar">
+                                                <span>Pitta</span>
+                                                <div class="compat-level balancing">Balancing</div>
+                                            </div>
+                                            <div class="compat-bar">
+                                                <span>Kapha</span>
+                                                <div class="compat-level neutral">Neutral</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thali Score Demo -->
+                <div class="demo-panel" id="thali-score-panel">
+                    <div class="demo-interface">
+                        <div class="demo-left">
+                            <h3>Thali Score Gamification Tracker</h3>
+                            <div class="score-display">
+                                <div class="main-score">
+                                    <div class="score-circle-large">
+                                        <div class="score-progress" style="--progress: 84%"></div>
+                                        <div class="score-content">
+                                            <div class="score-number">84</div>
+                                            <div class="score-label">Thali Score</div>
+                                        </div>
+                                    </div>
+                                    <div class="score-status excellent">🏆 Excellent Dosha Balance!</div>
+                                </div>
+                                <div class="daily-breakdown">
+                                    <h5>Today's Meals</h5>
+                                    <div class="meal-scores">
+                                        <div class="meal-item">
+                                            <span class="meal-time">🌅 Breakfast</span>
+                                            <span class="meal-name">Oats with Almonds</span>
+                                            <span class="meal-score">88</span>
+                                        </div>
+                                        <div class="meal-item">
+                                            <span class="meal-time">🌞 Lunch</span>
+                                            <span class="meal-name">Dal Rice + Vegetables</span>
+                                            <span class="meal-score">82</span>
+                                        </div>
+                                        <div class="meal-item">
+                                            <span class="meal-time">🌙 Dinner</span>
+                                            <span class="meal-name">Khichdi with Ghee</span>
+                                            <span class="meal-score">92</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-right">
+                            <div class="achievements-section">
+                                <h4>Achievements & Streaks</h4>
+                                <div class="achievement-grid">
+                                    <div class="achievement-item unlocked">
+                                        <div class="achievement-icon">🔥</div>
+                                        <div class="achievement-text">
+                                            <div class="achievement-title">7-Day Streak</div>
+                                            <div class="achievement-desc">Consistent healthy eating</div>
+                                        </div>
+                                    </div>
+                                    <div class="achievement-item unlocked">
+                                        <div class="achievement-icon">⚖️</div>
+                                        <div class="achievement-text">
+                                            <div class="achievement-title">Dosha Master</div>
+                                            <div class="achievement-desc">Perfect balance achieved</div>
+                                        </div>
+                                    </div>
+                                    <div class="achievement-item locked">
+                                        <div class="achievement-icon">🏆</div>
+                                        <div class="achievement-text">
+                                            <div class="achievement-title">30-Day Champion</div>
+                                            <div class="achievement-desc">23 days remaining</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="weekly-progress">
+                                    <h5>Weekly Progress</h5>
+                                    <div class="progress-chart">
+                                        <div class="chart-bar" style="height: 70%">
+                                            <div class="bar-value">72</div>
+                                            <div class="bar-day">Mon</div>
+                                        </div>
+                                        <div class="chart-bar" style="height: 75%">
+                                            <div class="bar-value">75</div>
+                                            <div class="bar-day">Tue</div>
+                                        </div>
+                                        <div class="chart-bar" style="height: 78%">
+                                            <div class="bar-value">78</div>
+                                            <div class="bar-day">Wed</div>
+                                        </div>
+                                        <div class="chart-bar" style="height: 81%">
+                                            <div class="bar-value">81</div>
+                                            <div class="bar-day">Thu</div>
+                                        </div>
+                                        <div class="chart-bar" style="height: 84%">
+                                            <div class="bar-value">84</div>
+                                            <div class="bar-day">Fri</div>
+                                        </div>
+                                        <div class="chart-bar" style="height: 87%">
+                                            <div class="bar-value">87</div>
+                                            <div class="bar-day">Sat</div>
+                                        </div>
+                                        <div class="chart-bar active" style="height: 84%">
+                                            <div class="bar-value">84</div>
+                                            <div class="bar-day">Sun</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboards Section -->
+    <section id="dashboards" class="dashboards-section">
+        <div class="container">
+            <h2 class="section-title">Smart Dashboard Experience</h2>
+            <p class="section-subtitle">Real-time insights for patients and healthcare providers</p>
+            
+            <div class="dashboard-toggle">
+                <button class="toggle-btn active" onclick="showDashboard('patient')">
+                    👤 Patient Dashboard
+                </button>
+                <button class="toggle-btn" onclick="showDashboard('doctor')">
+                    👨‍⚕️ Doctor Dashboard
+                </button>
+            </div>
+
+            <!-- Patient Dashboard -->
+            <div class="dashboard-view active" id="patient-dashboard">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card profile-card">
+                        <div class="card-header">
+                            <h4>My Health Profile</h4>
+                            <div class="profile-status online">Online</div>
+                        </div>
+                        <div class="profile-content">
+                            <div class="profile-avatar">
+                                <div class="avatar-img">👤</div>
+                                <div class="dosha-indicator-small vata-pitta"></div>
+                            </div>
+                            <div class="profile-details">
+                                <h5>Raj Kumar</h5>
+                                <p>Age: 32 | Vata-Pitta Dominant</p>
+                                <div class="health-score">
+                                    <span>Health Score:</span>
+                                    <div class="score-badge">84/100</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card meals-card">
+                        <div class="card-header">
+                            <h4>Today's Meal Plan</h4>
+                            <button class="btn btn--sm" onclick="customizeMealPlan()">Customize</button>
+                        </div>
+                        <div class="meal-timeline">
+                            <div class="meal-slot completed">
+                                <div class="meal-time">08:00</div>
+                                <div class="meal-content">
+                                    <div class="meal-name">Breakfast</div>
+                                    <div class="meal-description">Oats with almonds & honey</div>
+                                </div>
+                                <div class="meal-score">88</div>
+                            </div>
+                            <div class="meal-slot completed">
+                                <div class="meal-time">13:00</div>
+                                <div class="meal-content">
+                                    <div class="meal-name">Lunch</div>
+                                    <div class="meal-description">Dal rice with vegetables</div>
+                                </div>
+                                <div class="meal-score">82</div>
+                            </div>
+                            <div class="meal-slot upcoming">
+                                <div class="meal-time">20:00</div>
+                                <div class="meal-content">
+                                    <div class="meal-name">Dinner</div>
+                                    <div class="meal-description">Khichdi with ghee</div>
+                                </div>
+                                <div class="meal-score">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card progress-card">
+                        <div class="card-header">
+                            <h4>Progress Tracking</h4>
+                            <select class="time-range">
+                                <option>This Week</option>
+                                <option>This Month</option>
+                            </select>
+                        </div>
+                        <div class="progress-metrics">
+                            <div class="metric-item">
+                                <div class="metric-label">Weight Goal</div>
+                                <div class="metric-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 68%"></div>
+                                    </div>
+                                    <span class="metric-value">68%</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">Dosha Balance</div>
+                                <div class="metric-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 84%"></div>
+                                    </div>
+                                    <span class="metric-value">84%</span>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">Consistency</div>
+                                <div class="metric-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 92%"></div>
+                                    </div>
+                                    <span class="metric-value">92%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card notifications-card">
+                        <div class="card-header">
+                            <h4>Smart Notifications</h4>
+                            <div class="notification-count">3</div>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item priority-high">
+                                <div class="notification-icon">🔔</div>
+                                <div class="notification-content">
+                                    <div class="notification-title">Meal Reminder</div>
+                                    <div class="notification-text">Time for your evening meal</div>
+                                </div>
+                                <div class="notification-time">5 min ago</div>
+                            </div>
+                            <div class="notification-item priority-medium">
+                                <div class="notification-icon">💧</div>
+                                <div class="notification-content">
+                                    <div class="notification-title">Hydration Alert</div>
+                                    <div class="notification-text">Drink more water today</div>
+                                </div>
+                                <div class="notification-time">1 hour ago</div>
+                            </div>
+                            <div class="notification-item priority-low">
+                                <div class="notification-icon">🏆</div>
+                                <div class="notification-content">
+                                    <div class="notification-title">Achievement</div>
+                                    <div class="notification-text">You earned a new badge!</div>
+                                </div>
+                                <div class="notification-time">2 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Dashboard -->
+            <div class="dashboard-view" id="doctor-dashboard">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card stats-card">
+                        <div class="card-header">
+                            <h4>Practice Overview</h4>
+                            <div class="stats-period">Today</div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-icon">👥</div>
+                                <div class="stat-content">
+                                    <div class="stat-number">24</div>
+                                    <div class="stat-label">Active Patients</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">📋</div>
+                                <div class="stat-content">
+                                    <div class="stat-number">18</div>
+                                    <div class="stat-label">Diet Plans</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">📈</div>
+                                <div class="stat-content">
+                                    <div class="stat-number">78%</div>
+                                    <div class="stat-label">Avg Compliance</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">💬</div>
+                                <div class="stat-content">
+                                    <div class="stat-number">5</div>
+                                    <div class="stat-label">Consultations</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card patients-card">
+                        <div class="card-header">
+                            <h4>Recent Consultations</h4>
+                            <button class="btn btn--sm" onclick="viewAllPatients()">View All</button>
+                        </div>
+                        <div class="consultation-list">
+                            <div class="consultation-item">
+                                <div class="patient-avatar">👩</div>
+                                <div class="consultation-details">
+                                    <div class="patient-name">Priya Sharma</div>
+                                    <div class="consultation-type">Diet Review</div>
+                                    <div class="consultation-status improving">Improving</div>
+                                </div>
+                                <div class="consultation-time">2h ago</div>
+                            </div>
+                            <div class="consultation-item">
+                                <div class="patient-avatar">👨</div>
+                                <div class="consultation-details">
+                                    <div class="patient-name">Amit Kumar</div>
+                                    <div class="consultation-type">Initial Assessment</div>
+                                    <div class="consultation-status new">New</div>
+                                </div>
+                                <div class="consultation-time">5h ago</div>
+                            </div>
+                            <div class="consultation-item">
+                                <div class="patient-avatar">👤</div>
+                                <div class="consultation-details">
+                                    <div class="patient-name">Raj Kumar</div>
+                                    <div class="consultation-type">Follow-up</div>
+                                    <div class="consultation-status stable">Stable</div>
+                                </div>
+                                <div class="consultation-time">1d ago</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card tools-card">
+                        <div class="card-header">
+                            <h4>AI-Powered Tools</h4>
+                        </div>
+                        <div class="tools-grid">
+                            <button class="tool-btn" onclick="createDietChart()">
+                                <div class="tool-icon">📋</div>
+                                <div class="tool-name">Diet Chart Creator</div>
+                            </button>
+                            <button class="tool-btn" onclick="analyzeTrends()">
+                                <div class="tool-icon">📊</div>
+                                <div class="tool-name">Trend Analysis</div>
+                            </button>
+                            <button class="tool-btn" onclick="patientInsights()">
+                                <div class="tool-icon">🔍</div>
+                                <div class="tool-name">Patient Insights</div>
+                            </button>
+                            <button class="tool-btn" onclick="generateReports()">
+                                <div class="tool-icon">📄</div>
+                                <div class="tool-name">Generate Reports</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card analytics-card">
+                        <div class="card-header">
+                            <h4>Performance Analytics</h4>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="analytics-item">
+                                <div class="analytics-icon">📈</div>
+                                <div class="analytics-text">Patient adherence improved by 15% this month</div>
+                            </div>
+                            <div class="analytics-item">
+                                <div class="analytics-icon">🎯</div>
+                                <div class="analytics-text">Average Thali Score: 78/100</div>
+                            </div>
+                            <div class="analytics-item">
+                                <div class="analytics-icon">🏆</div>
+                                <div class="analytics-text">Most effective: Pitta-balancing meals</div>
+                            </div>
+                            <div class="analytics-item">
+                                <div class="analytics-icon">⭐</div>
+                                <div class="analytics-text">Patient satisfaction: 4.8/5 stars</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modals -->
+    <div class="modal hidden" id="patient-login-modal">
+        <div class="modal-overlay" onclick="hideModal('patient-login-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Patient Portal Access</h3>
+                <button class="modal-close" onclick="hideModal('patient-login-modal')">×</button>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">OTP Verification</label>
+                    <input type="text" class="form-control" placeholder="Enter OTP">
+                </div>
+                <button class="btn btn--primary btn--full-width">Access Dashboard</button>
+                <div class="login-footer">
+                    <p>New user? <a href="#" onclick="showRegistration()">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="doctor-login-modal">
+        <div class="modal-overlay" onclick="hideModal('doctor-login-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Doctor Portal Access</h3>
+                <button class="modal-close" onclick="hideModal('doctor-login-modal')">×</button>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label class="form-label">Medical License ID</label>
+                    <input type="text" class="form-control" placeholder="Enter your license ID">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Secure Password</label>
+                    <input type="password" class="form-control" placeholder="Enter password">
+                </div>
+                <button class="btn btn--primary btn--full-width">Access Dashboard</button>
+                <div class="login-footer">
+                    <p>Need access? <a href="#" onclick="requestAccess()">Request verification</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
